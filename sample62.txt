@@ -1,0 +1,2 @@
+This is an example of writing using member function open
+Here instead of out we use f1 since the name can be anything
