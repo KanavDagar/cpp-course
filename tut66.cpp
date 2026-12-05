@@ -1,43 +1,35 @@
-// C++ Templates: Templates with Multiple Parameters
+// C++ Templates: Class Templates with Default Parameters
 
 #include <iostream>
 using namespace std;
 
-/*
-
-Syntax :
-
-template <class t1, class t2>
-class name {
-body
-};
-
-*/
-
-template <class T1, class T2>
-class test
+template <class T1 = int, class T2 = float, class T3 = char>
+class simple
 {
 public:
-    T1 marks;
-    T2 gpa_or_grade;
-    test(T1 a, T2 b)
+    T1 a;
+    T2 b;
+    T3 c;
+    simple(T1 x, T2 y, T3 z)
     {
-        marks = a;
-        gpa_or_grade = b;
+        a = x;
+        b = y;
+        c = z;
     }
     void display()
     {
-        cout << "The marks obtained are " << marks << endl;
-        cout << "The gpa or grade obtained is " << gpa_or_grade << endl;
+        cout << "The value of a is " << a << endl;
+        cout << "The value of b is " << b << endl;
+        cout << "The value of c is " << c << endl;
     }
 };
 
 int main()
 {
-    test<int, float> s1(95, 9.7);
+    simple<> s1(4, 9.9, 'K');
     s1.display();
-
-    test<float, char> s2(88.7, 'A');
+    cout << endl;
+    simple<float, char, int> s2(4.5, 'D', 7);
     s2.display();
 
     return 0;
